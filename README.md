@@ -42,3 +42,7 @@ Compile one source file at a time. This repository is a collection of independen
 ## Author
 
 **Uzair Ali** · [GitHub](https://github.com/UzairAliSheikh786)
+
+## Search Keywords
+
+cpp, c-plus-plus, object-oriented-programming, oop, classes-and-objects, inheritance, encapsulation, pointers, arrays, recursion, programming-fundamentals

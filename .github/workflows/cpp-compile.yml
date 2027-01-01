@@ -1,0 +1,34 @@
+name: C++ compile checks
+
+on:
+  push:
+    branches: [main, "fix/**"]
+    paths:
+      - "1d array.cpp"
+      - "student promotion code using inheritance.cpp"
+      - "cgpa calculator.cpp"
+      - ".github/workflows/cpp-compile.yml"
+  pull_request:
+    paths:
+      - "1d array.cpp"
+      - "student promotion code using inheritance.cpp"
+      - "cgpa calculator.cpp"
+      - ".github/workflows/cpp-compile.yml"
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        source:
+          - "1d array.cpp"
+          - "student promotion code using inheritance.cpp"
+          - "cgpa calculator.cpp"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install compiler
+        run: sudo apt-get update && sudo apt-get install -y g++
+      - name: Compile source with warnings
+        run: g++ -std=c++17 -Wall -Wextra -pedantic "${{ matrix.source }}" -o /tmp/cpp-exercise

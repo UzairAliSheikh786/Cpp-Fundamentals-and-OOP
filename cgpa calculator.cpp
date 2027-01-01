@@ -1,7 +1,7 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
 
-// Function to return grade point based on percentage
+// Grade-point scale retained from the original exercise.
 float getGradePoint(float percentage) {
     if (percentage >= 80) return 4.0;
     else if (percentage >= 65) return 3.0;
@@ -12,33 +12,47 @@ float getGradePoint(float percentage) {
 
 int main() {
     int n;
-    cout << "Enter number of courses: ";
-    cin >> n;
-
-    int ch[50], om[50];
-    float gp[50];
-    float tq = 0, tc = 0;
-
-    for (int i = 0; i < n; i++) {
-        cout << "\nCourse " << i+1 << " Credit Hours (e.g. 3, 4, 5): ";
-        cin >> ch[i];
-
-        int tm = ch[i] * 20;
-        cout << "Total Marks: " << tm << endl;
-
-        cout << "Enter Obtained Marks: ";
-        cin >> om[i];
-
-        float perc = (om[i] * 100.0) / tm;
-        gp[i] = getGradePoint(perc);
-
-        tq += gp[i] * ch[i];
-        tc += ch[i];
-
-        cout << "Grade Point: " << gp[i] << endl;
+    cout << "Enter number of courses (1-50): ";
+    if (!(cin >> n) || n < 1 || n > 50) {
+        cout << "Invalid number of courses. Enter a value from 1 to 50." << endl;
+        return 1;
     }
 
-    float cgpa = tq / tc;
+    float totalQualityPoints = 0.0f;
+    int totalCreditHours = 0;
+
+    for (int i = 0; i < n; i++) {
+        int creditHours;
+        int obtainedMarks;
+
+        cout << "\nCourse " << i + 1 << " Credit Hours (1-10): ";
+        if (!(cin >> creditHours) || creditHours < 1 || creditHours > 10) {
+            cout << "Invalid credit hours. Enter a value from 1 to 10." << endl;
+            return 1;
+        }
+
+        const int totalMarks = creditHours * 20;
+        cout << "Total Marks: " << totalMarks << endl;
+        cout << "Enter Obtained Marks (0-" << totalMarks << "): ";
+
+        if (!(cin >> obtainedMarks) || obtainedMarks < 0 || obtainedMarks > totalMarks) {
+            cout << "Invalid obtained marks. Marks must be between 0 and "
+                 << totalMarks << "." << endl;
+            return 1;
+        }
+
+        const float percentage =
+            (obtainedMarks * 100.0f) / static_cast<float>(totalMarks);
+        const float gradePoint = getGradePoint(percentage);
+
+        totalQualityPoints += gradePoint * creditHours;
+        totalCreditHours += creditHours;
+
+        cout << "Grade Point: " << gradePoint << endl;
+    }
+
+    // Every course requires at least one credit hour, so this cannot be zero.
+    const float cgpa = totalQualityPoints / totalCreditHours;
     cout << "\nYour Final CGPA: " << cgpa << " / 4.0\n";
 
     return 0;

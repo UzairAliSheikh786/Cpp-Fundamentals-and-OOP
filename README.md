@@ -45,8 +45,4 @@ Compile one source file at a time. This repository is a collection of independen
 
 ## Search Keywords
 
-cpp, c-plus-plus, object-oriented-programming, oop, classes-and-objects, inheritance, encapsulation, pointers, arrays, recursion, programming-fundamentals
-
-## Search Keywords
-
-cpp, c-plus-plus, object-oriented-programming, oop, classes-and-objects, inheritance, encapsulation, pointers, arrays, recursion, programming-fundamentals
+cpp, c-plus-plus, cpp-programming, c-plus-plus-programming, object-oriented-programming, oop, classes-and-objects, constructors, destructors, encapsulation, inheritance, polymorphism, abstraction, pointers, pointer-arithmetic, arrays, multidimensional-arrays, functions, recursion, loops, conditional-statements, searching, sorting, algorithms, programming-fundamentals, computer-science, gcc, g-plus-plus, cpp11, cpp17, console-programming
